@@ -104,3 +104,48 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("product").addEventListener("change", updatePrice);
     document.getElementById("tapMe").addEventListener("click", updatePrice);
 });
+
+
+//sample projects
+const cards = Array.from(document.querySelectorAll('.fan-card'));
+    let activeIndex = Math.floor(cards.length / 2);
+    const angleStep = 8; // Subtle fan tilt so corners stay tucked behind the front card
+
+    function updateFan() {
+      cards.forEach((card, index) => {
+        const offset = index - activeIndex;
+        const absOffset = Math.abs(offset);
+        const angle = offset * angleStep;
+
+        // Shrink side cards slightly so both their top and bottom edges hide behind the front card
+        const scale = Math.max(0.7, 1 - absOffset * 0.11);
+        // Push side cards outward so their angled side edges remain clearly visible
+        const shiftX = offset * 28;
+
+        card.style.zIndex = cards.length - absOffset;
+        card.style.transform = `translateX(${shiftX}px) rotate(${angle}deg) scale(${scale})`;
+      });
+    }
+
+    cards.forEach((card, index) => {
+      card.addEventListener('click', (event) => {
+        if (index !== activeIndex) {
+          event.preventDefault();
+          activeIndex = index;
+          updateFan();
+        }
+      });
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      activeIndex = (activeIndex - 1 + cards.length) % cards.length;
+      updateFan();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      activeIndex = (activeIndex + 1) % cards.length;
+      updateFan();
+    });
+
+    window.addEventListener('DOMContentLoaded', updateFan);
+    updateFan();
