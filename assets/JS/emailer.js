@@ -7,5 +7,10 @@ function sendEmail() {
   var mailtoLink = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
   // Open user's email client with pre-filled email parameters
-  window.location.href(mailtoLink);
+  var mailWindow = window.open(mailtoLink, "_self");
+
+  // Fallback if window.open is blocked or returns null
+  if (!mailWindow) {
+    window.location.href = mailtoLink;
+  }
 }
