@@ -7,5 +7,5 @@ function sendEmail() {
   var mailtoLink = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
   // Open user's email client with pre-filled email parameters
-  window.open(mailtoLink);
+  window.location.href(mailtoLink);
 }
